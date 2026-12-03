@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yayın Kazanç Paneli</title>
+<style>
+:root{--ink:#f8f9fc;--muted:#aab3c2;--stroke:rgba(255,255,255,.11);--mint:#70f2bd;--gold:#f2d17a;--violet:#b59aff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+.stage{height:100%;width:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.panel{width:min(690px,97vw);display:flex;flex-direction:column;gap:14px}
+.card{position:relative;overflow:hidden;border:1px solid var(--stroke);border-radius:20px;background:linear-gradient(135deg,rgba(29,34,48,.94),rgba(13,16,24,.91));box-shadow:0 14px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.055);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.leader{display:flex;align-items:center;gap:16px;padding:16px 21px;min-height:82px}
+.rank-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;font-size:21px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.09)}
+.leader-copy{min-width:0;flex:1;text-align:left}
+.label{font-size:11px;font-weight:850;letter-spacing:1.55px;color:var(--muted);text-transform:uppercase}
+.name{font-size:clamp(18px,3vw,23px);font-weight:750;line-height:1.25;margin-top:6px;min-height:28px;outline:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:4px}
+.name:focus{box-shadow:0 2px 0 rgba(255,255,255,.35)}
+.leader:first-child .rank-icon{color:var(--gold);background:linear-gradient(135deg,rgba(246,215,122,.19),rgba(246,215,122,.055))}
+.leader:nth-child(2) .rank-icon{color:var(--violet);background:linear-gradient(135deg,rgba(167,139,250,.2),rgba(167,139,250,.055))}
+.leader:first-child:before,.leader:nth-child(2):before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 4px 4px 0}
+.leader:first-child:before{background:var(--gold);box-shadow:0 0 16px rgba(242,204,105,.5)}
+.leader:nth-child(2):before{background:var(--violet);box-shadow:0 0 16px rgba(167,139,250,.5)}
+/* Kazanç başlığı artık bağımsız; arkasında kutu yok. */
+.concept{text-align:center;padding:11px 5px 0}
+.concept-title{font-size:clamp(25px,5.2vw,43px);font-weight:950;line-height:1.12;letter-spacing:1.1px;text-transform:uppercase;
+ color:#fff;text-shadow:0 3px 20px rgba(105,240,189,.24),0 0 34px rgba(105,240,189,.13)}
+.concept-rule{width:90px;height:3px;border-radius:10px;margin:13px auto 0;background:linear-gradient(90deg,transparent,var(--mint),transparent);box-shadow:0 0 16px rgba(105,240,189,.38)}
+.amount-wrap{text-align:center;padding:0 5px 7px}
+.money{font-size:clamp(64px,11vw,96px);line-height:1.04;font-weight:950;letter-spacing:-4px;font-variant-numeric:tabular-nums;color:#f7fffb;text-shadow:0 0 28px rgba(105,240,189,.2),0 4px 18px rgba(0,0,0,.2)}
+.currency{font-size:.57em;vertical-align:17%;margin-right:4px;color:var(--mint);letter-spacing:-2px}
+.sub{margin-top:8px;font-size:10px;font-weight:850;letter-spacing:2.3px;color:#8d99aa}
+.float-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.float{position:absolute;font-size:clamp(27px,4.3vw,42px);font-weight:950;letter-spacing:-.7px;color:#83ffd0;text-shadow:0 3px 22px rgba(63,255,177,.45),0 0 8px rgba(63,255,177,.25);white-space:nowrap;animation:rise 1.35s cubic-bezier(.18,.72,.24,1) forwards}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,18px) scale(.72);filter:blur(4px)}16%{opacity:1;transform:translate(-50%,0) scale(1.1);filter:blur(0)}72%{opacity:1;transform:translate(-50%,-58px) scale(1)}100%{opacity:0;transform:translate(-50%,-112px) scale(.94)}}
+.pulse{animation:pulse .42s ease}@keyframes pulse{0%,100%{filter:brightness(1)}45%{filter:brightness(1.65)}}
+.hint{position:fixed;right:13px;bottom:10px;color:rgba(255,255,255,.23);font-size:9px;letter-spacing:1px}
+@media(max-width:500px){.stage{padding:10px}.panel{gap:10px}.leader{padding:12px 14px;min-height:72px;gap:11px}.rank-icon{width:39px;height:39px;flex-basis:39px;border-radius:12px}.concept{padding-top:7px}.concept-rule{margin-top:10px}.money{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<div class="stage"><main class="panel">
+ <section class="card leader"><div class="rank-icon">♛</div><div class="leader-copy">
+  <div class="label">En çok hediye gönderen</div><div class="name" contenteditable="true" spellcheck="false">İsmi buraya yaz</div>
+ </div></section>
+ <section class="card leader"><div class="rank-icon">✦</div><div class="leader-copy">
+  <div class="label">En çok kombo gönderen</div><div class="name" contenteditable="true" spellcheck="false">İsmi buraya yaz</div>
+ </div></section>
+ <section class="concept"><div class="concept-title">BU YAYIN NE KADAR KAZANDIM?</div><div class="concept-rule"></div></section>
+ <section class="amount-wrap" id="moneyCard">
+  <div class="money" id="total"><span class="currency">₺</span>0,00</div>
+  <div class="sub">TOPLAM YAYIN KAZANCI</div>
+ </section>
+</main></div>
+<div class="float-layer" id="floats"></div><div class="hint">NUMPAD 1 — 6</div>
+<script>
+(()=>{const values={Numpad1:.25,Numpad2:5,Numpad3:25,Numpad4:125,Numpad5:250,Numpad6:1250};let total=0;
+const totalEl=document.getElementById('total'),layer=document.getElementById('floats'),moneyCard=document.getElementById('moneyCard');
+const fmt=n=>n.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function add(amount){total=Math.round((total+amount)*100)/100;totalEl.innerHTML='<span class="currency">₺</span>'+fmt(total);
+moneyCard.classList.remove('pulse');void moneyCard.offsetWidth;moneyCard.classList.add('pulse');
+const el=document.createElement('div');el.className='float';el.textContent='+₺'+fmt(amount);el.style.left=(38+Math.random()*24)+'%';el.style.top=(48+Math.random()*12)+'%';layer.appendChild(el);setTimeout(()=>el.remove(),1400);}
+document.addEventListener('keydown',e=>{if(Object.prototype.hasOwnProperty.call(values,e.code)){e.preventDefault();add(values[e.code]);}});
+document.querySelectorAll('[contenteditable="true"]').forEach(el=>el.addEventListener('keydown',e=>e.stopPropagation()));
+})();
+</script>
+</body></html>
